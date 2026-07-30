@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rolling Ball Adventure</title>
+  </head>
+  <body>
+    <!-- OVERLAY TRANSISI ANTAR LEVEL -->
+    <div id="level-transition"></div>
+
+    <!-- UI OVERLAY HUD -->
+    <div id="ui-overlay" class="hidden">
+      <div class="hud-card">
+        <div class="hud-item">Level: <span id="level-val">1</span></div>
+        <div class="hud-item">Score: <span id="score-val">0</span></div>
+        <div class="hud-item">Coin: <span id="coin-val">0 / 12</span></div>
+        <div class="hud-item">Time: <span id="time-val">00:00</span></div>
+      </div>
+      <!-- POWER UP STATUS CONTAINER -->
+      <div id="powerup-status"></div>
+    </div>
+
+    <!-- START MENU MODAL -->
+    <div id="start-screen" class="modal-overlay">
+      <div class="modal-card">
+        <h1 class="game-title">Rolling Ball Adventure</h1>
+        <p class="game-desc">Kumpulkan koin emas 3D, hindari rintangan bahaya, dan capai garis finish!</p>
+
+        <!-- SKIN CUSTOMIZATION PANEL -->
+        <div class="skin-selector">
+          <p class="guide-heading">🎨 Pilihan Skin Bola:</p>
+          <div class="skin-grid">
+            <button class="skin-btn active" data-skin="normal">🔴 Normal</button>
+            <button class="skin-btn" data-skin="metal">⚪ Metal</button>
+            <button class="skin-btn" data-skin="fire">🔥 Fire</button>
+            <button class="skin-btn" data-skin="neon">⚡ Neon</button>
+          </div>
+        </div>
+
+        <div class="controls-guide">
+          <p class="guide-heading">🎮 Kontrol Pemain:</p>
+          <div class="key-row"><span class="key-badge">W</span> / <span class="key-badge">▲</span> Maju</div>
+          <div class="key-row"><span class="key-badge">S</span> / <span class="key-badge">▼</span> Mundur</div>
+          <div class="key-row"><span class="key-badge">A</span> / <span class="key-badge">◄</span> Kiri</div>
+          <div class="key-row"><span class="key-badge">D</span> / <span class="key-badge">►</span> Kanan</div>
+        </div>
+        <button id="btn-play" class="btn-primary">PLAY GAME</button>
+      </div>
+    </div>
+
+    <!-- VICTORY MODAL -->
+    <div id="win-modal" class="modal-overlay hidden">
+      <div class="modal-card win-card">
+        <h1 class="modal-title win-title">YOU WIN! 🎉</h1>
+        <div id="win-rank-badge" class="rank-badge rank-s">RANK S</div>
+        <p id="win-rank-desc" class="rank-desc">Luar biasa! Kecepatan kilat & koin sempurna!</p>
+        <div class="stats-box">
+          <div class="stat-row">Level: <span id="win-level">Level 1</span></div>
+          <div class="stat-row">Score Akhir: <span id="win-score">0</span></div>
+          <div class="stat-row">Koin Terkumpul: <span id="win-coins">0</span></div>
+          <div class="stat-row">Waktu Tempuh: <span id="win-time">00:00</span></div>
+        </div>
+        <button id="btn-restart-win" class="btn-primary">LEVEL SELANJUTNYA</button>
+      </div>
+    </div>
+
+    <!-- GAME OVER MODAL -->
+    <div id="gameover-modal" class="modal-overlay hidden">
+      <div class="modal-card lose-card">
+        <h1 class="modal-title lose-title">GAME OVER 💥</h1>
+        <p class="modal-subtitle">Bola Anda terkena bahaya atau jatuh dari arena!</p>
+        <button id="btn-restart-lose" class="btn-primary btn-danger">COBA LAGI</button>
+      </div>
+    </div>
+
+    <div class="portfolio-badge">🎮 Rolling Ball Adventure • Three.js Portfolio</div>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

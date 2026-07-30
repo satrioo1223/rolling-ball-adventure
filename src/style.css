@@ -1,0 +1,400 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  overflow: hidden;
+  background-color: #87ceeb;
+}
+
+canvas {
+  display: block;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Screen Level Transition Overlay */
+#level-transition {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #0f172a;
+  z-index: 300;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease-in-out;
+}
+
+#level-transition.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ==========================================
+   1. UI OVERLAY HUD STYLING (GLASSMORPHISM)
+   ========================================== */
+#ui-overlay {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 100;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hud-card {
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 14px 22px;
+  border-radius: 14px;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+  min-width: 170px;
+}
+
+.hud-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.hud-item span {
+  color: #ffd700;
+  font-size: 18px;
+  font-weight: 700;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+}
+
+/* Power Up Status Badges */
+#powerup-status {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.powerup-badge {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  animation: pulseBadge 1.5s infinite alternate;
+}
+
+@keyframes pulseBadge {
+  from { opacity: 0.85; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1.02); }
+}
+
+.badge-speed {
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+  border: 1px solid #7dd3fc;
+}
+
+.badge-magnet {
+  background: linear-gradient(135deg, #d97706, #fbbf24);
+  border: 1px solid #fef08a;
+  color: #0f172a;
+}
+
+.badge-shield {
+  background: linear-gradient(135deg, #0d9488, #2dd4bf);
+  border: 1px solid #99f6e4;
+}
+
+/* ==========================================
+   2. MODAL OVERLAY STYLING (START, WIN, GAMEOVER)
+   ========================================== */
+.modal-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 200;
+  user-select: none;
+}
+
+.modal-card {
+  background: rgba(30, 41, 59, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 35px 40px;
+  text-align: center;
+  max-width: 440px;
+  width: 90%;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  animation: popup 0.3s ease-out forwards;
+}
+
+@keyframes popup {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.game-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #38bdf8;
+  margin-bottom: 12px;
+  text-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+}
+
+.game-desc {
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+/* Skin Selection Grid */
+.skin-selector {
+  background: rgba(15, 23, 42, 0.6);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.skin-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.skin-btn {
+  background: #1e293b;
+  border: 1px solid #334155;
+  color: #cbd5e1;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.skin-btn:hover {
+  background: #334155;
+  color: #ffffff;
+}
+
+.skin-btn.active {
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+  border-color: #7dd3fc;
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+}
+
+/* Guide Keyboard Badges */
+.controls-guide {
+  background: rgba(15, 23, 42, 0.6);
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 25px;
+  text-align: left;
+}
+
+.guide-heading {
+  color: #e2e8f0;
+  font-weight: 600;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.key-row {
+  color: #cbd5e1;
+  font-size: 13px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.key-badge {
+  background: #334155;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-weight: bold;
+  color: #f8fafc;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Primary & Danger Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, #0284c7, #2563eb);
+  color: #ffffff;
+  border: none;
+  padding: 14px 32px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.6);
+  background: linear-gradient(135deg, #0369a1, #1d4ed8);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.4);
+}
+
+.btn-danger:hover {
+  background: linear-gradient(135deg, #b91c1c, #991b1b);
+  box-shadow: 0 10px 25px rgba(220, 38, 38, 0.6);
+}
+
+/* Win & Lose Titles */
+.modal-title {
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.win-title {
+  color: #4ade80;
+  text-shadow: 0 0 15px rgba(74, 222, 128, 0.5);
+}
+
+.lose-title {
+  color: #f87171;
+  text-shadow: 0 0 15px rgba(248, 113, 113, 0.5);
+}
+
+.modal-subtitle {
+  color: #cbd5e1;
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+/* Rank Badges */
+.rank-badge {
+  display: inline-block;
+  font-size: 26px;
+  font-weight: 900;
+  padding: 8px 24px;
+  border-radius: 30px;
+  margin: 10px 0 6px 0;
+  letter-spacing: 1px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.rank-s {
+  background: linear-gradient(135deg, #b45309, #f59e0b, #fef08a);
+  color: #0f172a;
+  border: 2px solid #fef08a;
+  box-shadow: 0 0 25px rgba(245, 158, 11, 0.7);
+}
+
+.rank-a {
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+  color: #ffffff;
+  border: 2px solid #7dd3fc;
+  box-shadow: 0 0 25px rgba(56, 189, 248, 0.6);
+}
+
+.rank-b {
+  background: linear-gradient(135deg, #15803d, #4ade80);
+  color: #ffffff;
+  border: 2px solid #86efac;
+  box-shadow: 0 0 25px rgba(74, 222, 128, 0.5);
+}
+
+.rank-c {
+  background: linear-gradient(135deg, #7e22ce, #c084fc);
+  color: #ffffff;
+  border: 2px solid #e9d5ff;
+  box-shadow: 0 0 25px rgba(192, 132, 252, 0.5);
+}
+
+.rank-desc {
+  color: #94a3b8;
+  font-size: 13px;
+  font-style: italic;
+  margin-bottom: 18px;
+}
+
+/* Stats Box for Victory */
+.stats-box {
+  background: rgba(15, 23, 42, 0.7);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  color: #94a3b8;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.stat-row span {
+  color: #ffd700;
+  font-weight: 700;
+}
+
+/* Portfolio Badge Polish */
+.portfolio-badge {
+  position: fixed;
+  bottom: 15px;
+  right: 15px;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #38bdf8;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  z-index: 100;
+  pointer-events: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
